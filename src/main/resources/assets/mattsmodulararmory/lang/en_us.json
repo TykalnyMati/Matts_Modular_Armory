@@ -523,7 +523,6 @@
   "block.mattsmodulararmory.modular_assembler": "Modular Assembler",
   "tooltip.mattsmodulararmory.modular_assembler": "Allows for the creation of modular items using plates",
   "container.mattsmodulararmory.modular_assembler": "Modular Assembler",
-  "container.mattsmodulararmory.modular_assembler_cost_tooltip": "Cost:",
 
   "block.mattsmodulararmory.modular_miner": "Modular Miner",
   "tooltip.mattsmodulararmory.modular_miner": "Mines blocks in an area in front of it",

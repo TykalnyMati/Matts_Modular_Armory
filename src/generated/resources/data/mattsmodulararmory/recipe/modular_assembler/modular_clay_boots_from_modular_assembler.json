@@ -1,0 +1,11 @@
+{
+  "type": "mattsmodulararmory:modular_assembler",
+  "plate": {
+    "count": 4,
+    "id": "mattsmodulararmory:basic_modular_plate"
+  },
+  "result": {
+    "count": 1,
+    "id": "mattsmodulararmory:modular_clay_boots"
+  }
+}

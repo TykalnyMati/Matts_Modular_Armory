@@ -1,0 +1,17 @@
+{
+  "type": "mattsmodulararmory:modular_assembler",
+  "bonusItems": [
+    {
+      "count": 3,
+      "id": "minecraft:string"
+    }
+  ],
+  "plate": {
+    "count": 3,
+    "id": "mattsmodulararmory:advanced_modular_plate"
+  },
+  "result": {
+    "count": 1,
+    "id": "mattsmodulararmory:advanced_modular_clay_bow"
+  }
+}

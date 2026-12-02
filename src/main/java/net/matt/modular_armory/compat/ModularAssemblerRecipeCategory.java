@@ -3,6 +3,7 @@ package net.matt.modular_armory.compat;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
@@ -11,6 +12,7 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.matt.modular_armory.MattsModularArmory;
 import net.matt.modular_armory.block.ModBlocks;
 import net.matt.modular_armory.recipe.ModularAssemblerRecipe;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -47,25 +49,30 @@ public class ModularAssemblerRecipeCategory implements IRecipeCategory<ModularAs
         return icon;
     }
 
+    // Fix for deprecated getBackground()
     @Override
-    public @Nullable IDrawable getBackground() {
-        return background;
+    public int getWidth() {
+        return this.background.getWidth();
+    }
+
+    @Override
+    public int getHeight() {
+        return this.background.getHeight();
+    }
+
+    @Override
+    public void draw(ModularAssemblerRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+        this.background.draw(guiGraphics, 0, 0);
     }
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder iRecipeLayoutBuilder, ModularAssemblerRecipe modularAssemblerRecipe, IFocusGroup iFocusGroup) {
-        int amount = modularAssemblerRecipe.amount();
+        // Plate input
+        iRecipeLayoutBuilder.addSlot(RecipeIngredientRole.INPUT, 5, 9).addItemStack(modularAssemblerRecipe.inputPlate());
 
-        List<ItemStack> inputsWithAmount = java.util.Arrays.stream(modularAssemblerRecipe.inputItem().getItems())
-                .map(stack -> {
-                    ItemStack copy = stack.copy();
-                    copy.setCount(amount);
-                    return copy;
-                })
-                .toList();
+        // TODO add display of bonus recipes
 
-        iRecipeLayoutBuilder.addSlot(RecipeIngredientRole.INPUT, 5, 9).addIngredients(VanillaTypes.ITEM_STACK, inputsWithAmount);
-
+        // Result
         iRecipeLayoutBuilder.addSlot(RecipeIngredientRole.OUTPUT, 55, 9).addItemStack(modularAssemblerRecipe.getResultItem(null));
     }
 }

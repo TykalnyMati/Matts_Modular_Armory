@@ -1,0 +1,11 @@
+{
+  "type": "mattsmodulararmory:modular_assembler",
+  "plate": {
+    "count": 8,
+    "id": "mattsmodulararmory:adaptive_flesh_plate"
+  },
+  "result": {
+    "count": 1,
+    "id": "mattsmodulararmory:adaptive_flesh_chestplate"
+  }
+}

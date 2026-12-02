@@ -1,0 +1,11 @@
+{
+  "type": "mattsmodulararmory:modular_assembler",
+  "plate": {
+    "count": 7,
+    "id": "mattsmodulararmory:advanced_modular_plate"
+  },
+  "result": {
+    "count": 1,
+    "id": "mattsmodulararmory:advanced_modular_clay_leggings"
+  }
+}

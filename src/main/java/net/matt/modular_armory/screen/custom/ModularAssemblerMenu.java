@@ -4,6 +4,7 @@ import net.matt.modular_armory.block.ModBlocks;
 import net.matt.modular_armory.items.ModItems;
 import net.matt.modular_armory.recipe.ModRecipes;
 import net.matt.modular_armory.recipe.ModularAssemblerRecipe;
+import net.matt.modular_armory.recipe.ModularAssemblerRecipeInput;
 import net.matt.modular_armory.screen.ModMenuTypes;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.sounds.SoundEvents;
@@ -15,6 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 
@@ -27,14 +29,16 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
     private final DataSlot selectedRecipeIndex = DataSlot.standalone();
     private final Level level;
 
-    final Slot inputSlot;
+    final Slot plateInputSlot;
+    final Slot bonusInputSlot1;
+    final Slot bonusInputSlot2;
     final Slot resultSlot;
 
     private List<RecipeHolder<ModularAssemblerRecipe>> availableRecipes = new ArrayList<>();
     private ItemStack inputStack = ItemStack.EMPTY;
     long lastSoundTime;
 
-    public final Container container = new SimpleContainer(1) {
+    public final Container container = new SimpleContainer(3) {
         @Override
         public void setChanged() {
             super.setChanged();
@@ -51,10 +55,13 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
         this.level = pPlayerInventory.player.level();
 
         // INPUT SLOT
-        this.inputSlot = this.addSlot(new Slot(this.container, 0, 20, 33));
+        this.plateInputSlot = this.addSlot(new Slot(this.container, 0, 20, 33));
+
+        this.bonusInputSlot1 = this.addSlot(new Slot(this.container, 1, 20, 53));
+        this.bonusInputSlot2 = this.addSlot(new Slot(this.container, 2, 20, 73));
 
         // RESULT SLOT
-        this.resultSlot = this.addSlot(new Slot(this.resultContainer, 1, 143, 33) {
+        this.resultSlot = this.addSlot(new Slot(this.resultContainer, 3, 143, 33) {
             @Override
             public boolean mayPlace(ItemStack pStack) { return false; }
 
@@ -65,9 +72,19 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
                 // Get custom cost
                 RecipeHolder<ModularAssemblerRecipe> recipe = getSelectedRecipe();
                 if (recipe != null) {
-                    int cost = recipe.value().amount();
-                    ModularAssemblerMenu.this.inputSlot.remove(cost);
+                    ModularAssemblerRecipe recipeVal = recipe.value();
+
+                    // Consume plate
+                    ModularAssemblerMenu.this.plateInputSlot.remove(recipeVal.inputPlate().getCount());
+
+                    // Consume bonus items
+                    for (ItemStack requiredBonus : recipeVal.bonusInputs()) {
+                        consumeBonusInput(requiredBonus);
+                    }
                 }
+
+                // Refreshing output
+                ModularAssemblerMenu.this.setupResultSlot();
 
                 pAccess.execute((level, pos) -> {
                     long time = level.getGameTime();
@@ -93,24 +110,34 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
         this.addDataSlot(this.selectedRecipeIndex);
     }
 
-    public int getCostAtIndex(int index) {
-        if (index >= 0 && index < this.availableRecipes.size()) {
-            return this.availableRecipes.get(index).value().amount();
-        }
-        return 1;
-    }
-
     public ModularAssemblerMenu(int pContainerId, Inventory pPlayerInventory, FriendlyByteBuf data) {
         this(pContainerId, pPlayerInventory, ContainerLevelAccess.NULL);
     }
 
+    public List<ItemStack> getItemIngredientListAtIndex(int index) {
+        if (index >= 0 && index < this.availableRecipes.size()) {
+            ModularAssemblerRecipe recipe = this.availableRecipes.get(index).value();
+            List<ItemStack> ingredientList = new ArrayList<>(List.of());
+            ingredientList.add(recipe.inputPlate());
+
+            if (!recipe.bonusInputs().isEmpty()) {
+                ingredientList.addAll(recipe.bonusInputs());
+            }
+
+            return ingredientList;
+        }
+        return List.of();
+    }
+
     @Override
     public void slotsChanged(Container pInventory) {
-        ItemStack itemstack = this.inputSlot.getItem();
+        ItemStack itemstack = this.plateInputSlot.getItem();
         if (!itemstack.is(this.inputStack.getItem())) {
             this.inputStack = itemstack.copy();
             this.setupRecipeList(itemstack);
         }
+
+        this.setupResultSlot();
     }
 
     private void setupRecipeList(ItemStack pStack) {
@@ -122,7 +149,7 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
             this.availableRecipes = level.getRecipeManager()
                     .getAllRecipesFor(ModRecipes.MODULAR_ASSEMBLER_TYPE.get())
                     .stream()
-                    .filter(recipe -> recipe.value().inputItem().test(pStack))
+                    .filter(recipe -> ItemStack.isSameItem(recipe.value().inputPlate(), pStack))
                     .sorted((a, b) -> Integer.compare(
                             getToolPriority(a.value().output().getItem()),
                             getToolPriority(b.value().output().getItem())
@@ -131,6 +158,7 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
         }
     }
 
+    // TODO change ordering to be in line with creative mode display
     private int getToolPriority(Item item) {
         String name = item.toString();
         if (name.contains("sword")) return 0;
@@ -148,9 +176,11 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
     void setupResultSlot() {
         RecipeHolder<ModularAssemblerRecipe> recipe = getSelectedRecipe();
         if (recipe != null) {
-            int cost = recipe.value().amount();
-            if (this.inputSlot.getItem().getCount() >= cost) {
-                this.resultSlot.set(recipe.value().output().copy());
+            ModularAssemblerRecipe recipeVal = recipe.value();
+            boolean hasEnoughPlates = this.plateInputSlot.getItem().getCount() >= recipeVal.inputPlate().getCount();
+
+            if (hasEnoughPlates && hasMatchingBonusInputs(recipeVal.bonusInputs())) {
+                this.resultSlot.set(recipeVal.output().copy());
             } else {
                 this.resultSlot.set(ItemStack.EMPTY);
             }
@@ -158,6 +188,62 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
             this.resultSlot.set(ItemStack.EMPTY);
         }
         this.broadcastChanges();
+    }
+
+    private boolean hasMatchingBonusInputs(List<ItemStack> requiredBonuses) {
+        ItemStack bonus1 = this.bonusInputSlot1.getItem();
+        ItemStack bonus2 = this.bonusInputSlot2.getItem();
+
+        if (requiredBonuses.isEmpty()) {
+            return bonus1.isEmpty() && bonus2.isEmpty();
+        }
+
+        if (requiredBonuses.size() == 1) {
+            ItemStack required = requiredBonuses.getFirst();
+            boolean matchesSlot1 = bonus2.isEmpty()
+                    && ItemStack.isSameItem(bonus1, required)
+                    && bonus1.getCount() >= required.getCount();
+            boolean matchesSlot2 = bonus1.isEmpty()
+                    && ItemStack.isSameItem(bonus2, required)
+                    && bonus2.getCount() >= required.getCount();
+            return matchesSlot1 || matchesSlot2;
+        }
+
+        if (requiredBonuses.size() == 2) {
+            ItemStack required0 = requiredBonuses.get(0);
+            ItemStack required1 = requiredBonuses.get(1);
+
+            boolean directOrder = ItemStack.isSameItem(bonus1, required0)
+                    && bonus1.getCount() >= required0.getCount()
+                    && ItemStack.isSameItem(bonus2, required1)
+                    && bonus2.getCount() >= required1.getCount();
+
+            boolean swappedOrder = ItemStack.isSameItem(bonus1, required1)
+                    && bonus1.getCount() >= required1.getCount()
+                    && ItemStack.isSameItem(bonus2, required0)
+                    && bonus2.getCount() >= required0.getCount();
+
+            return directOrder || swappedOrder;
+        }
+
+        return false;
+    }
+
+    private void consumeBonusInput(ItemStack required) {
+        int remaining = required.getCount();
+
+        ItemStack bonus1 = this.bonusInputSlot1.getItem();
+        if (remaining > 0 && !bonus1.isEmpty() && ItemStack.isSameItem(bonus1, required)) {
+            int toTake = Math.min(remaining, bonus1.getCount());
+            this.bonusInputSlot1.remove(toTake);
+            remaining -= toTake;
+        }
+
+        ItemStack bonus2 = this.bonusInputSlot2.getItem();
+        if (remaining > 0 && !bonus2.isEmpty() && ItemStack.isSameItem(bonus2, required)) {
+            int toTake = Math.min(remaining, bonus2.getCount());
+            this.bonusInputSlot2.remove(toTake);
+        }
     }
 
     private RecipeHolder<ModularAssemblerRecipe> getSelectedRecipe() {
@@ -168,64 +254,6 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
         return null;
     }
 
-    // Fills out the list of available tools to craft, not done by crafting recipes because I'm you know lazy and stuff
-//    private void setupToolList(ItemStack pStack) {
-//        this.availableTools.clear();
-//        this.selectedRecipeIndex.set(-1);
-//        this.resultSlot.set(ItemStack.EMPTY);
-//
-//        List<RecipeHolder<ModularAssemblerRecipe>> recipes =
-//                level.getRecipeManager().getAllRecipesFor(ModRecipes.MODULAR_ASSEMBLER_TYPE.get());
-//
-//        if (!pStack.isEmpty()) {
-//            Item plate = pStack.getItem();
-//
-//            // Tier 0: Modular Clay
-//            if (plate == ModItems.BASIC_MODULAR_PLATE.get()) {
-//                addItemsToTier(
-//                        ModItems.MODULAR_CLAY_SWORD.get(),
-//                        ModItems.MODULAR_CLAY_PICKAXE.get(),
-//                        ModItems.MODULAR_CLAY_AXE.get(),
-//                        ModItems.MODULAR_CLAY_SHOVEL.get(),
-//                        ModItems.MODULAR_CLAY_HOE.get()
-//                );
-//            }
-//
-//            // Tier 1: Advanced Modular Clay
-//            else if (plate == ModItems.ADVANCED_MODULAR_PLATE.get()) {
-//                addItemsToTier(
-//                        ModItems.ADVANCED_MODULAR_CLAY_SWORD.get(),
-//                        ModItems.ADVANCED_MODULAR_CLAY_PICKAXE.get(),
-//                        ModItems.ADVANCED_MODULAR_CLAY_AXE.get(),
-//                        ModItems.ADVANCED_MODULAR_CLAY_SHOVEL.get(),
-//                        ModItems.ADVANCED_MODULAR_CLAY_HOE.get()
-//                );
-//            }
-//
-//            // Tier 2: Adaptive Flesh
-//            else if (plate == ModItems.ADAPTIVE_FLESH_PLATE.get()) {
-//                addItemsToTier(
-//                        ModItems.ADAPTIVE_FLESH_SWORD.get(),
-//                        ModItems.ADAPTIVE_FLESH_PICKAXE.get(),
-//                        ModItems.ADAPTIVE_FLESH_AXE.get(),
-//                        ModItems.ADAPTIVE_FLESH_SHOVEL.get(),
-//                        ModItems.ADAPTIVE_FLESH_HOE.get()
-//                );
-//            }
-//
-//            // Tier 3: Biorite
-//            else if (plate == ModItems.BIORITE_PLATE.get()) {
-//                addItemsToTier(
-//                        ModItems.BIORITE_SWORD.get(),
-//                        ModItems.BIORITE_PICKAXE.get(),
-//                        ModItems.BIORITE_AXE.get(),
-//                        ModItems.BIORITE_SHOVEL.get(),
-//                        ModItems.BIORITE_HOE.get()
-//                );
-//            }
-//        }
-//    }
-
     @Override
     public boolean clickMenuButton(Player pPlayer, int pId) {
         if (pId >= 0 && pId < this.availableRecipes.size()) {
@@ -235,12 +263,11 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
         return true;
     }
 
-    // Necessary getters for the Screen/GUI
     public int getSelectedRecipeIndex() {
         return this.selectedRecipeIndex.get();
     }
 
-    public List<ItemStack> getAvailableTools() {
+    public List<ItemStack> getAvailableItems() {
         return this.availableRecipes.stream()
                 .map(recipe -> recipe.value().output())
                 .collect(Collectors.toList());
@@ -251,7 +278,7 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
     }
 
     public boolean hasInputItem() {
-        return this.inputSlot.hasItem() && !this.availableRecipes.isEmpty();
+        return this.plateInputSlot.hasItem() && !this.availableRecipes.isEmpty();
     }
 
     @Override
@@ -269,17 +296,17 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
             itemstack = itemstack1.copy();
 
             // Moving from the Result Slot
-            if (pIndex == 1) {
+            if (pIndex == 3) {
                 item.onCraftedBy(itemstack1, pPlayer.level(), pPlayer);
-                if (!this.moveItemStackTo(itemstack1, 2, 38, true)) {
+                if (!this.moveItemStackTo(itemstack1, 4, 40, true)) {
                     return ItemStack.EMPTY;
                 }
 
                 slot.onQuickCraft(itemstack1, itemstack);
             }
-            // Moving from the Input Slot
-            else if (pIndex == 0) {
-                if (!this.moveItemStackTo(itemstack1, 2, 38, false)) {
+            // Moving from the Input Slots
+            else if (pIndex >= 0 && pIndex <= 2) {
+                if (!this.moveItemStackTo(itemstack1, 4, 40, true)) {
                     return ItemStack.EMPTY;
                 }
             }
@@ -291,12 +318,17 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
                         return ItemStack.EMPTY;
                     }
                 }
-                // Swap between Inventory and Hotbar
-                else if (pIndex >= 2 && pIndex < 29) {
-                    if (!this.moveItemStackTo(itemstack1, 29, 38, false)) {
+                if (!this.isValidPlate(itemstack1)) {
+                    if (!this.moveItemStackTo(itemstack1, 1, 3, false)) {
                         return ItemStack.EMPTY;
                     }
-                } else if (pIndex >= 29 && pIndex < 38 && !this.moveItemStackTo(itemstack1, 2, 29, false)) {
+                }
+                // Swap between Inventory and Hotbar
+                else if (pIndex >= 4 && pIndex < 31) {
+                    if (!this.moveItemStackTo(itemstack1, 31, 40, false)) {
+                        return ItemStack.EMPTY;
+                    }
+                } else if (pIndex >= 31 && pIndex < 40 && !this.moveItemStackTo(itemstack1, 4, 31, false)) {
                     return ItemStack.EMPTY;
                 }
             }
@@ -315,13 +347,6 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
         }
 
         return itemstack;
-    }
-
-    private boolean isIngredient(ItemStack stack) {
-        return level.getRecipeManager()
-                .getAllRecipesFor(ModRecipes.MODULAR_ASSEMBLER_TYPE.get())
-                .stream()
-                .anyMatch(recipe -> recipe.value().inputItem().test(stack));
     }
 
     private Runnable slotUpdateListener = () -> {};

@@ -16,21 +16,15 @@ public class ModularAssemblerRecipeLayout {
     public static LytBlock create(RecipeHolder<ModularAssemblerRecipe> holder) {
         ModularAssemblerRecipe recipe = holder.value();
 
-        ItemStack[] inputsWithAmount = Arrays.stream(recipe.inputItem().getItems())
-                .map(stack -> {
-                    ItemStack copy = stack.copy();
-                    copy.setCount(recipe.amount());
-                    copy.set(DataComponents.HIDE_ADDITIONAL_TOOLTIP, Unit.INSTANCE);
-                    return copy;
-                })
-                .toArray(ItemStack[]::new);
-
-        Ingredient inputIngredientWithCount = Ingredient.of(inputsWithAmount);
+        // TODO change how it looks in the guidebook
+        ItemStack copy = recipe.inputPlate().copy();
+        copy.set(DataComponents.HIDE_ADDITIONAL_TOOLTIP, Unit.INSTANCE);
+        Ingredient inputIngredient = Ingredient.of(copy);
 
         return LytStandardRecipeBox.builder()
                 .icon(ModBlocks.MODULAR_ASSEMBLER.get())
                 .title(ModBlocks.MODULAR_ASSEMBLER.get().getName().getString())
-                .input(inputIngredientWithCount)
+                .input(inputIngredient)
                 .outputFromResultOf(holder)
                 .build(holder);
     }

@@ -1,0 +1,17 @@
+{
+  "type": "mattsmodulararmory:modular_assembler",
+  "bonusItems": [
+    {
+      "count": 2,
+      "id": "minecraft:stick"
+    }
+  ],
+  "plate": {
+    "count": 1,
+    "id": "mattsmodulararmory:basic_modular_plate"
+  },
+  "result": {
+    "count": 1,
+    "id": "mattsmodulararmory:modular_clay_shovel"
+  }
+}

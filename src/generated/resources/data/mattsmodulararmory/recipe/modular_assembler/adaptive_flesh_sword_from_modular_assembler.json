@@ -1,0 +1,17 @@
+{
+  "type": "mattsmodulararmory:modular_assembler",
+  "bonusItems": [
+    {
+      "count": 1,
+      "id": "minecraft:stick"
+    }
+  ],
+  "plate": {
+    "count": 2,
+    "id": "mattsmodulararmory:adaptive_flesh_plate"
+  },
+  "result": {
+    "count": 1,
+    "id": "mattsmodulararmory:adaptive_flesh_sword"
+  }
+}

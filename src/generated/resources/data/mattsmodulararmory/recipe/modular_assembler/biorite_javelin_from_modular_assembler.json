@@ -1,0 +1,17 @@
+{
+  "type": "mattsmodulararmory:modular_assembler",
+  "bonusItems": [
+    {
+      "count": 2,
+      "id": "minecraft:stick"
+    }
+  ],
+  "plate": {
+    "count": 2,
+    "id": "mattsmodulararmory:biorite_plate"
+  },
+  "result": {
+    "count": 1,
+    "id": "mattsmodulararmory:biorite_javelin"
+  }
+}

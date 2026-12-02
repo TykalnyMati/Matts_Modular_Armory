@@ -1,0 +1,17 @@
+{
+  "type": "mattsmodulararmory:modular_assembler",
+  "bonusItems": [
+    {
+      "count": 1,
+      "id": "minecraft:flint"
+    }
+  ],
+  "plate": {
+    "count": 1,
+    "id": "mattsmodulararmory:advanced_modular_plate"
+  },
+  "result": {
+    "count": 1,
+    "id": "mattsmodulararmory:advanced_modular_clay_lighter"
+  }
+}

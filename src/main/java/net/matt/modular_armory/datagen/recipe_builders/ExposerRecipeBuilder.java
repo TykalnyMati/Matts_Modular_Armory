@@ -65,6 +65,7 @@ public class ExposerRecipeBuilder implements RecipeBuilder {
         return result.getItem();
     }
 
+    @Override
     public void save(RecipeOutput recipeOutput) {
         ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(this.result.getItem());
         ResourceLocation recipeId = ResourceLocation.fromNamespaceAndPath(

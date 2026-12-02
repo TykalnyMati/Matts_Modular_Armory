@@ -3,6 +3,7 @@ package net.matt.modular_armory.datagen;
 import net.matt.modular_armory.MattsModularArmory;
 import net.matt.modular_armory.block.ModBlocks;
 import net.matt.modular_armory.datagen.recipe_builders.ExposerRecipeBuilder;
+import net.matt.modular_armory.datagen.recipe_builders.ModularAssemblerRecipeBuilder;
 import net.matt.modular_armory.items.ModItems;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.advancements.critereon.ItemPredicate;
@@ -1507,6 +1508,225 @@ public class ModRecipeProvider extends RecipeProvider {
                         ModItems.ADVANCED_MODULAR_PLATE.get(),
                         Items.WIND_CHARGE,
                         Blocks.PACKED_ICE))
+                .save(pRecipeOutput);
+
+        // Modular Assembler Recipes
+        // Modular Clay Items
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BASIC_MODULAR_PLATE.get(), 2, ModItems.MODULAR_CLAY_SWORD.get())
+                .bonus(Items.STICK)
+                .unlockedBy("has_modular_clay_plate", has(ModItems.BASIC_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BASIC_MODULAR_PLATE.get(), 1, ModItems.MODULAR_CLAY_SHOVEL.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_modular_clay_plate", has(ModItems.BASIC_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BASIC_MODULAR_PLATE.get(), 3, ModItems.MODULAR_CLAY_PICKAXE.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_modular_clay_plate", has(ModItems.BASIC_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BASIC_MODULAR_PLATE.get(), 3, ModItems.MODULAR_CLAY_AXE.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_modular_clay_plate", has(ModItems.BASIC_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BASIC_MODULAR_PLATE.get(), 2, ModItems.MODULAR_CLAY_HOE.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_modular_clay_plate", has(ModItems.BASIC_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BASIC_MODULAR_PLATE.get(), 5, ModItems.MODULAR_CLAY_HELMET.get())
+                .unlockedBy("has_modular_clay_plate", has(ModItems.BASIC_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BASIC_MODULAR_PLATE.get(), 8, ModItems.MODULAR_CLAY_CHESTPLATE.get())
+                .unlockedBy("has_modular_clay_plate", has(ModItems.BASIC_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BASIC_MODULAR_PLATE.get(), 7, ModItems.MODULAR_CLAY_LEGGINGS.get())
+                .unlockedBy("has_modular_clay_plate", has(ModItems.BASIC_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BASIC_MODULAR_PLATE.get(), 4, ModItems.MODULAR_CLAY_BOOTS.get())
+                .unlockedBy("has_modular_clay_plate", has(ModItems.BASIC_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BASIC_MODULAR_PLATE.get(), 3, ModItems.MODULAR_CLAY_BOW.get())
+                .bonus(Items.STRING, 3)
+                .unlockedBy("has_modular_clay_plate", has(ModItems.BASIC_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BASIC_MODULAR_PLATE.get(), 2, ModItems.MODULAR_CLAY_JAVELIN.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_modular_clay_plate", has(ModItems.BASIC_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        // Advanced Modular Clay Items
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADVANCED_MODULAR_PLATE.get(), 2, ModItems.ADVANCED_MODULAR_CLAY_SWORD.get())
+                .bonus(Items.STICK)
+                .unlockedBy("has_advanced_modular_plate", has(ModItems.ADVANCED_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADVANCED_MODULAR_PLATE.get(), 1, ModItems.ADVANCED_MODULAR_CLAY_SHOVEL.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_advanced_modular_plate", has(ModItems.ADVANCED_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADVANCED_MODULAR_PLATE.get(), 3, ModItems.ADVANCED_MODULAR_CLAY_PICKAXE.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_advanced_modular_plate", has(ModItems.ADVANCED_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADVANCED_MODULAR_PLATE.get(), 3, ModItems.ADVANCED_MODULAR_CLAY_AXE.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_advanced_modular_plate", has(ModItems.ADVANCED_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADVANCED_MODULAR_PLATE.get(), 2, ModItems.ADVANCED_MODULAR_CLAY_HOE.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_advanced_modular_plate", has(ModItems.ADVANCED_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADVANCED_MODULAR_PLATE.get(), 5, ModItems.ADVANCED_MODULAR_CLAY_HELMET.get())
+                .unlockedBy("has_advanced_modular_plate", has(ModItems.ADVANCED_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADVANCED_MODULAR_PLATE.get(), 8, ModItems.ADVANCED_MODULAR_CLAY_CHESTPLATE.get())
+                .unlockedBy("has_advanced_modular_plate", has(ModItems.ADVANCED_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADVANCED_MODULAR_PLATE.get(), 7, ModItems.ADVANCED_MODULAR_CLAY_LEGGINGS.get())
+                .unlockedBy("has_advanced_modular_plate", has(ModItems.ADVANCED_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADVANCED_MODULAR_PLATE.get(), 4, ModItems.ADVANCED_MODULAR_CLAY_BOOTS.get())
+                .unlockedBy("has_advanced_modular_plate", has(ModItems.ADVANCED_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADVANCED_MODULAR_PLATE.get(), 3, ModItems.ADVANCED_MODULAR_CLAY_BOW.get())
+                .bonus(Items.STRING, 3)
+                .unlockedBy("has_advanced_modular_plate", has(ModItems.ADVANCED_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADVANCED_MODULAR_PLATE.get(), 2, ModItems.ADVANCED_MODULAR_CLAY_JAVELIN.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_advanced_modular_plate", has(ModItems.ADVANCED_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        // Untiered Items
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADVANCED_MODULAR_PLATE.get(), 2, ModItems.ADVANCED_MODULAR_CLAY_SHEARS.get())
+                .unlockedBy("has_advanced_modular_plate", has(ModItems.ADVANCED_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADVANCED_MODULAR_PLATE.get(), 1, ModItems.ADVANCED_MODULAR_CLAY_LIGHTER.get())
+                .bonus(Items.FLINT)
+                .unlockedBy("has_advanced_modular_plate", has(ModItems.ADVANCED_MODULAR_PLATE.get()))
+                .save(pRecipeOutput);
+
+        // Adaptive Flesh Items
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADAPTIVE_FLESH_PLATE.get(), 2, ModItems.ADAPTIVE_FLESH_SWORD.get())
+                .bonus(Items.STICK)
+                .unlockedBy("has_adaptive_flesh_plate", has(ModItems.ADAPTIVE_FLESH_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADAPTIVE_FLESH_PLATE.get(), 1, ModItems.ADAPTIVE_FLESH_SHOVEL.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_adaptive_flesh_plate", has(ModItems.ADAPTIVE_FLESH_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADAPTIVE_FLESH_PLATE.get(), 3, ModItems.ADAPTIVE_FLESH_PICKAXE.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_adaptive_flesh_plate", has(ModItems.ADAPTIVE_FLESH_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADAPTIVE_FLESH_PLATE.get(), 3, ModItems.ADAPTIVE_FLESH_AXE.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_adaptive_flesh_plate", has(ModItems.ADAPTIVE_FLESH_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADAPTIVE_FLESH_PLATE.get(), 2, ModItems.ADAPTIVE_FLESH_HOE.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_adaptive_flesh_plate", has(ModItems.ADAPTIVE_FLESH_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADAPTIVE_FLESH_PLATE.get(), 5, ModItems.ADAPTIVE_FLESH_HELMET.get())
+                .unlockedBy("has_adaptive_flesh_plate", has(ModItems.ADAPTIVE_FLESH_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADAPTIVE_FLESH_PLATE.get(), 8, ModItems.ADAPTIVE_FLESH_CHESTPLATE.get())
+                .unlockedBy("has_adaptive_flesh_plate", has(ModItems.ADAPTIVE_FLESH_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADAPTIVE_FLESH_PLATE.get(), 7, ModItems.ADAPTIVE_FLESH_LEGGINGS.get())
+                .unlockedBy("has_adaptive_flesh_plate", has(ModItems.ADAPTIVE_FLESH_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADAPTIVE_FLESH_PLATE.get(), 4, ModItems.ADAPTIVE_FLESH_BOOTS.get())
+                .unlockedBy("has_adaptive_flesh_plate", has(ModItems.ADAPTIVE_FLESH_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADAPTIVE_FLESH_PLATE.get(), 3, ModItems.ADAPTIVE_FLESH_BOW.get())
+                .bonus(Items.STRING, 3)
+                .unlockedBy("has_adaptive_flesh_plate", has(ModItems.ADAPTIVE_FLESH_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.ADAPTIVE_FLESH_PLATE.get(), 2, ModItems.ADAPTIVE_FLESH_JAVELIN.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_adaptive_flesh_plate", has(ModItems.ADAPTIVE_FLESH_PLATE.get()))
+                .save(pRecipeOutput);
+
+        // Biorite Items
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BIORITE_PLATE.get(), 2, ModItems.BIORITE_SWORD.get())
+                .bonus(Items.STICK)
+                .unlockedBy("has_biorite_plate", has(ModItems.BIORITE_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BIORITE_PLATE.get(), 1, ModItems.BIORITE_SHOVEL.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_biorite_plate", has(ModItems.BIORITE_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BIORITE_PLATE.get(), 3, ModItems.BIORITE_PICKAXE.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_biorite_plate", has(ModItems.BIORITE_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BIORITE_PLATE.get(), 3, ModItems.BIORITE_AXE.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_biorite_plate", has(ModItems.BIORITE_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BIORITE_PLATE.get(), 2, ModItems.BIORITE_HOE.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_biorite_plate", has(ModItems.BIORITE_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BIORITE_PLATE.get(), 5, ModItems.BIORITE_HELMET.get())
+                .unlockedBy("has_biorite_plate", has(ModItems.BIORITE_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BIORITE_PLATE.get(), 8, ModItems.BIORITE_CHESTPLATE.get())
+                .unlockedBy("has_biorite_plate", has(ModItems.BIORITE_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BIORITE_PLATE.get(), 7, ModItems.BIORITE_LEGGINGS.get())
+                .unlockedBy("has_biorite_plate", has(ModItems.BIORITE_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BIORITE_PLATE.get(), 4, ModItems.BIORITE_BOOTS.get())
+                .unlockedBy("has_biorite_plate", has(ModItems.BIORITE_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BIORITE_PLATE.get(), 3, ModItems.BIORITE_BOW.get())
+                .bonus(Items.STRING, 3)
+                .unlockedBy("has_biorite_plate", has(ModItems.BIORITE_PLATE.get()))
+                .save(pRecipeOutput);
+
+        ModularAssemblerRecipeBuilder.assembling(ModItems.BIORITE_PLATE.get(), 2, ModItems.BIORITE_JAVELIN.get())
+                .bonus(Items.STICK, 2)
+                .unlockedBy("has_biorite_plate", has(ModItems.BIORITE_PLATE.get()))
                 .save(pRecipeOutput);
 
         // Exposer Recipes

@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "has_adaptive_flesh_plate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "mattsmodulararmory:adaptive_flesh_plate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "mattsmodulararmory:modular_assembler/adaptive_flesh_pickaxe_from_modular_assembler"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_adaptive_flesh_plate",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mattsmodulararmory:modular_assembler/adaptive_flesh_pickaxe_from_modular_assembler"
+    ]
+  }
+}

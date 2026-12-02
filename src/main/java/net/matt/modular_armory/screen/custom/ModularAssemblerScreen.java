@@ -7,7 +7,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -74,7 +73,7 @@ public class ModularAssemblerScreen extends AbstractContainerScreen<ModularAssem
             int i = this.leftPos + 52;
             int j = this.topPos + 14;
             int k = this.startIndex + 12;
-            List<ItemStack> list = this.menu.getAvailableTools();
+            List<ItemStack> list = this.menu.getAvailableItems();
 
             for (int l = this.startIndex; l < k && l < this.menu.getNumRecipes(); l++) {
                 int i1 = l - this.startIndex;
@@ -88,24 +87,60 @@ public class ModularAssemblerScreen extends AbstractContainerScreen<ModularAssem
                             this.minecraft.options.advancedItemTooltips ? TooltipFlag.Default.ADVANCED : TooltipFlag.Default.NORMAL
                     ));
 
-                    int cost = this.menu.getCostAtIndex(l);
-                    int currentPlates = this.menu.inputSlot.getItem().getCount();
-                    ChatFormatting color = (currentPlates >= cost) ? ChatFormatting.GOLD : ChatFormatting.RED;
+                    // Crafting tooltips
+                    List<ItemStack> ingredientList = this.menu.getItemIngredientListAtIndex(l);
+                    if (!ingredientList.isEmpty()) {
+                        List<Component> costLines = new ArrayList<>();
 
-                    Component costComponent = Component.translatable("container.mattsmodulararmory.modular_assembler_cost_tooltip")
-                            .append(Component.literal(" " + cost))
-                            .withStyle(color);
+                        for (int id = 0; id < ingredientList.size(); id++) {
+                            ItemStack required = ingredientList.get(id);
+                            int available = (id == 0) ? getAvailablePlateCount(required) : getAvailableBonusCount(required);
 
-                    if (!tooltipLines.isEmpty()) {
-                        tooltipLines.add(1, costComponent);
-                    } else {
-                        tooltipLines.add(costComponent);
+                            ChatFormatting color;
+                            if (available >= required.getCount()) {
+                                color = ChatFormatting.GREEN;
+                            } else if (available > 0) {
+                                color = ChatFormatting.YELLOW;
+                            } else {
+                                color = ChatFormatting.RED;
+                            }
+
+                            costLines.add(
+                                    Component.literal(required.getCount() + "x ")
+                                    .append(required.getHoverName().copy())
+                                    .withStyle(color));
+                        }
+
+                        int insertIndex = tooltipLines.isEmpty() ? 0 : 1;
+                        tooltipLines.addAll(insertIndex, costLines);
                     }
 
                     pGuiGraphics.renderComponentTooltip(this.font, tooltipLines, pX, pY);
                 }
             }
         }
+    }
+
+    private int getAvailablePlateCount(ItemStack required) {
+        ItemStack plate = this.menu.plateInputSlot.getItem();
+        if (!plate.isEmpty() && ItemStack.isSameItem(plate, required)) {
+            return plate.getCount();
+        }
+        return 0;
+    }
+
+    private int getAvailableBonusCount(ItemStack required) {
+        int count = 0;
+        ItemStack slot1 = this.menu.bonusInputSlot1.getItem();
+        ItemStack slot2 = this.menu.bonusInputSlot2.getItem();
+
+        if (!slot1.isEmpty() && ItemStack.isSameItem(slot1, required)) {
+            count += slot1.getCount();
+        }
+        if (!slot2.isEmpty() && ItemStack.isSameItem(slot2, required)) {
+            count += slot2.getCount();
+        }
+        return count;
     }
 
     private void renderButtons(GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, int pX, int pY, int pLastIndex) {
@@ -129,7 +164,7 @@ public class ModularAssemblerScreen extends AbstractContainerScreen<ModularAssem
     }
 
     private void renderRecipes(GuiGraphics pGuiGraphics, int pX, int pY, int pLastIndex) {
-        List<ItemStack> list = this.menu.getAvailableTools();
+        List<ItemStack> list = this.menu.getAvailableItems();
         float scale = 0.9F;
         for (int i = this.startIndex; i < pLastIndex && i < list.size(); ++i) {
             int j = i - this.startIndex;
