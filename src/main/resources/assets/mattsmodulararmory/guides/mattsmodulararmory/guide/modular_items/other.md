@@ -12,4 +12,10 @@ navigation:
 
 Can be equipped with generic augments, efficiency and [shear specific augments](../augments/other_augments.md)
 
-<Recipe id="mattsmodulararmory:advanced_modular_clay_shears_from_modular_assembler"/>
+<Recipe id="mattsmodulararmory:modular_assembler/advanced_modular_clay_shears_from_modular_assembler"/>
+
+# Modular Lighter can be used to light blocks on fire
+
+Can be equipped with generic augments and [lighter specific augments](../augments/other_augments.md)
+
+<Recipe id="mattsmodulararmory:modular_assembler/advanced_modular_clay_lighter_from_modular_assembler"/>

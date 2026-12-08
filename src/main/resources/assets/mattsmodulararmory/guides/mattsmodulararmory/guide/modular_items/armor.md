@@ -13,10 +13,10 @@ navigation:
 # Available Helmets:
 
 <Row gap="1">
-    <Recipe id="mattsmodulararmory:modular_clay_helmet_from_modular_assembler"/>
-    <Recipe id="mattsmodulararmory:advanced_modular_clay_helmet_from_modular_assembler"/>
-    <Recipe id="mattsmodulararmory:adaptive_flesh_helmet_from_modular_assembler"/>
-    <Recipe id="mattsmodulararmory:biorite_helmet_from_modular_assembler"/>
+    <Recipe id="mattsmodulararmory:modular_assembler/modular_clay_helmet_from_modular_assembler"/>
+    <Recipe id="mattsmodulararmory:modular_assembler/advanced_modular_clay_helmet_from_modular_assembler"/>
+    <Recipe id="mattsmodulararmory:modular_assembler/adaptive_flesh_helmet_from_modular_assembler"/>
+    <Recipe id="mattsmodulararmory:modular_assembler/biorite_helmet_from_modular_assembler"/>
 </Row>
 
 # Chestplates are an [armor](../augments/armor_augments.md)
@@ -24,10 +24,10 @@ navigation:
 # Available Chestplates:
 
 <Row gap="1">
-    <Recipe id="mattsmodulararmory:modular_clay_chestplate_from_modular_assembler"/>
-    <Recipe id="mattsmodulararmory:advanced_modular_clay_chestplate_from_modular_assembler"/>
-    <Recipe id="mattsmodulararmory:adaptive_flesh_chestplate_from_modular_assembler"/>
-    <Recipe id="mattsmodulararmory:biorite_chestplate_from_modular_assembler"/>
+    <Recipe id="mattsmodulararmory:modular_assembler/modular_clay_chestplate_from_modular_assembler"/>
+    <Recipe id="mattsmodulararmory:modular_assembler/advanced_modular_clay_chestplate_from_modular_assembler"/>
+    <Recipe id="mattsmodulararmory:modular_assembler/adaptive_flesh_chestplate_from_modular_assembler"/>
+    <Recipe id="mattsmodulararmory:modular_assembler/biorite_chestplate_from_modular_assembler"/>
 </Row>
 
 # Leggings are an [armor](../augments/armor_augments.md) and leg armor
@@ -35,10 +35,10 @@ navigation:
 # Available Leggings:
 
 <Row gap="1">
-    <Recipe id="mattsmodulararmory:modular_clay_leggings_from_modular_assembler"/>
-    <Recipe id="mattsmodulararmory:advanced_modular_clay_leggings_from_modular_assembler"/>
-    <Recipe id="mattsmodulararmory:adaptive_flesh_leggings_from_modular_assembler"/>
-    <Recipe id="mattsmodulararmory:biorite_leggings_from_modular_assembler"/>
+    <Recipe id="mattsmodulararmory:modular_assembler/modular_clay_leggings_from_modular_assembler"/>
+    <Recipe id="mattsmodulararmory:modular_assembler/advanced_modular_clay_leggings_from_modular_assembler"/>
+    <Recipe id="mattsmodulararmory:modular_assembler/adaptive_flesh_leggings_from_modular_assembler"/>
+    <Recipe id="mattsmodulararmory:modular_assembler/biorite_leggings_from_modular_assembler"/>
 </Row>
 
 # Boots are an [armor](../augments/armor_augments.md) and feet armor
@@ -46,8 +46,8 @@ navigation:
 # Available Boots:
 
 <Row gap="1">
-    <Recipe id="mattsmodulararmory:modular_clay_boots_from_modular_assembler"/>
-    <Recipe id="mattsmodulararmory:advanced_modular_clay_boots_from_modular_assembler"/>
-    <Recipe id="mattsmodulararmory:adaptive_flesh_boots_from_modular_assembler"/>
-    <Recipe id="mattsmodulararmory:biorite_boots_from_modular_assembler"/>
+    <Recipe id="mattsmodulararmory:modular_assembler/modular_clay_boots_from_modular_assembler"/>
+    <Recipe id="mattsmodulararmory:modular_assembler/advanced_modular_clay_boots_from_modular_assembler"/>
+    <Recipe id="mattsmodulararmory:modular_assembler/adaptive_flesh_boots_from_modular_assembler"/>
+    <Recipe id="mattsmodulararmory:modular_assembler/biorite_boots_from_modular_assembler"/>
 </Row>
