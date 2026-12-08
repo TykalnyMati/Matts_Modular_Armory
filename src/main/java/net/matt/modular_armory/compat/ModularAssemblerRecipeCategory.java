@@ -2,6 +2,7 @@ package net.matt.modular_armory.compat;
 
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -26,11 +27,17 @@ public class ModularAssemblerRecipeCategory implements IRecipeCategory<ModularAs
 
     public static final RecipeType<ModularAssemblerRecipe> MODULAR_ASSEMBLER_RECIPE_RECIPE_TYPE = new RecipeType<>(UID, ModularAssemblerRecipe.class);
 
+    private static final int TEXTURE_WIDTH = 98;
+    private static final int TEXTURE_HEIGHT = 44;
+
     private final IDrawable background;
     private final IDrawable icon;
 
     public ModularAssemblerRecipeCategory(IGuiHelper helper) {
-        this.background = helper.createDrawable(TEXTURE, 49, 25, 80, 34);
+        this.background = helper.drawableBuilder(TEXTURE, 0, 0, TEXTURE_WIDTH, TEXTURE_HEIGHT)
+                .setTextureSize(TEXTURE_WIDTH, TEXTURE_HEIGHT)
+                .build();
+
         this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(ModBlocks.MODULAR_ASSEMBLER.get()));
     }
 
@@ -68,11 +75,23 @@ public class ModularAssemblerRecipeCategory implements IRecipeCategory<ModularAs
     @Override
     public void setRecipe(IRecipeLayoutBuilder iRecipeLayoutBuilder, ModularAssemblerRecipe modularAssemblerRecipe, IFocusGroup iFocusGroup) {
         // Plate input
-        iRecipeLayoutBuilder.addSlot(RecipeIngredientRole.INPUT, 5, 9).addItemStack(modularAssemblerRecipe.inputPlate());
+        iRecipeLayoutBuilder.addSlot(RecipeIngredientRole.INPUT, 14, 5).addItemStack(modularAssemblerRecipe.inputPlate());
 
-        // TODO add display of bonus recipes
+        // Left bonus
+        IRecipeSlotBuilder bonusSlot1 = iRecipeLayoutBuilder.addSlot(RecipeIngredientRole.INPUT, 5, 23);
+        // Right bonus
+        IRecipeSlotBuilder bonusSlot2 = iRecipeLayoutBuilder.addSlot(RecipeIngredientRole.INPUT, 23, 23);
+
+        // Adding items to bonus slots
+        List<ItemStack> bonusInputs = modularAssemblerRecipe.bonusInputs();
+        if (!bonusInputs.isEmpty()) {
+            bonusSlot1.addItemStack(bonusInputs.get(0));
+        }
+        if (bonusInputs.size() > 1) {
+            bonusSlot2.addItemStack(bonusInputs.get(1));
+        }
 
         // Result
-        iRecipeLayoutBuilder.addSlot(RecipeIngredientRole.OUTPUT, 55, 9).addItemStack(modularAssemblerRecipe.getResultItem(null));
+        iRecipeLayoutBuilder.addSlot(RecipeIngredientRole.OUTPUT, 73, 13).addItemStack(modularAssemblerRecipe.getResultItem(null));
     }
 }
