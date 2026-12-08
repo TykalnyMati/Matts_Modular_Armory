@@ -55,10 +55,10 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
         this.level = pPlayerInventory.player.level();
 
         // INPUT SLOT
-        this.plateInputSlot = this.addSlot(new Slot(this.container, 0, 20, 33));
+        this.plateInputSlot = this.addSlot(new Slot(this.container, 0, 17, 25));
 
-        this.bonusInputSlot1 = this.addSlot(new Slot(this.container, 1, 20, 53));
-        this.bonusInputSlot2 = this.addSlot(new Slot(this.container, 2, 20, 73));
+        this.bonusInputSlot1 = this.addSlot(new Slot(this.container, 1, 8, 43));
+        this.bonusInputSlot2 = this.addSlot(new Slot(this.container, 2, 26, 43));
 
         // RESULT SLOT
         this.resultSlot = this.addSlot(new Slot(this.resultContainer, 3, 143, 33) {

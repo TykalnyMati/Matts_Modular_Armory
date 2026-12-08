@@ -21,15 +21,26 @@ import java.util.List;
 public class ModularAssemblerScreen extends AbstractContainerScreen<ModularAssemblerMenu> {
     private static final ResourceLocation SCROLLER_SPRITE = ResourceLocation.withDefaultNamespace("container/stonecutter/scroller");
     private static final ResourceLocation SCROLLER_DISABLED_SPRITE = ResourceLocation.withDefaultNamespace("container/stonecutter/scroller_disabled");
-    private static final ResourceLocation RECIPE_SELECTED_SPRITE = ResourceLocation.withDefaultNamespace("container/stonecutter/recipe_selected");
-    private static final ResourceLocation RECIPE_HIGHLIGHTED_SPRITE = ResourceLocation.withDefaultNamespace("container/stonecutter/recipe_highlighted");
-    private static final ResourceLocation RECIPE_SPRITE = ResourceLocation.withDefaultNamespace("container/stonecutter/recipe");
-    private static final ResourceLocation GUI_TEXTURE = ResourceLocation.fromNamespaceAndPath(MattsModularArmory.MOD_ID, "textures/gui/modular_assembler/modular_assembler_gui.png");
+
+    private static final ResourceLocation RECIPE_SPRITE = ResourceLocation.fromNamespaceAndPath(MattsModularArmory.MOD_ID, "container/modular_assembler/recipe");
+    private static final ResourceLocation RECIPE_INACTIVE_SPRITE = ResourceLocation.fromNamespaceAndPath(MattsModularArmory.MOD_ID, "container/modular_assembler/recipe_inactive");
+    private static final ResourceLocation RECIPE_SELECTED_SPRITE = ResourceLocation.fromNamespaceAndPath(MattsModularArmory.MOD_ID, "container/modular_assembler/recipe_selected");
+    private static final ResourceLocation RECIPE_HIGHLIGHTED_SPRITE = ResourceLocation.fromNamespaceAndPath(MattsModularArmory.MOD_ID, "container/modular_assembler/recipe_highlighted");
+
+    private static final ResourceLocation GUI_TEXTURE = ResourceLocation.fromNamespaceAndPath(MattsModularArmory.MOD_ID, "textures/gui/container/modular_assembler/modular_assembler_gui.png");
+
+    private final int LEFT_TEXTURE_OFFSET = 48;
+    private final int TOP_TEXTURE_OFFSET = 14;
+
+    private final int BUTTON_WIDTH = 18;
+    private final int BUTTON_HEIGHT = 18;
 
     private float scrollOffs;
     private boolean scrolling;
     private int startIndex;
     private boolean displayRecipes;
+
+    private List<Boolean> craftableItems = new ArrayList<>();
 
     public ModularAssemblerScreen(ModularAssemblerMenu pMenu, Inventory pPlayerInventory, Component pTitle) {
         super(pMenu, pPlayerInventory, pTitle);
@@ -52,15 +63,15 @@ public class ModularAssemblerScreen extends AbstractContainerScreen<ModularAssem
         pGuiGraphics.blit(GUI_TEXTURE, x, y, 0, 0, this.imageWidth, this.imageHeight);
 
         // Draw Scrollbar
-        int scrollBarX = x + 119;
-        int scrollBarY = y + 14;
+        int scrollBarX = x + 123;
+        int scrollBarY = y + 15;
         int k = (int)(41.0F * this.scrollOffs);
         ResourceLocation resourcelocation = this.isScrollBarActive() ? SCROLLER_SPRITE : SCROLLER_DISABLED_SPRITE;
         pGuiGraphics.blitSprite(resourcelocation, scrollBarX, scrollBarY + k, 12, 15);
 
         // Draw Recipe Buttons
-        int recipeStartX = x + 52;
-        int recipeStartY = y + 14;
+        int recipeStartX = x + LEFT_TEXTURE_OFFSET;
+        int recipeStartY = y + TOP_TEXTURE_OFFSET;
         int l = this.startIndex + 12;
         this.renderButtons(pGuiGraphics, pMouseX, pMouseY, recipeStartX, recipeStartY, l);
         this.renderRecipes(pGuiGraphics, recipeStartX, recipeStartY, l);
@@ -70,16 +81,16 @@ public class ModularAssemblerScreen extends AbstractContainerScreen<ModularAssem
     protected void renderTooltip(GuiGraphics pGuiGraphics, int pX, int pY) {
         super.renderTooltip(pGuiGraphics, pX, pY);
         if (this.displayRecipes) {
-            int i = this.leftPos + 52;
-            int j = this.topPos + 14;
+            int i = this.leftPos + LEFT_TEXTURE_OFFSET;
+            int j = this.topPos + TOP_TEXTURE_OFFSET;
             int k = this.startIndex + 12;
             List<ItemStack> list = this.menu.getAvailableItems();
 
             for (int l = this.startIndex; l < k && l < this.menu.getNumRecipes(); l++) {
                 int i1 = l - this.startIndex;
-                int j1 = i + i1 % 4 * 16;
-                int k1 = j + i1 / 4 * 18 + 2;
-                if (pX >= j1 && pX < j1 + 16 && pY >= k1 && pY < k1 + 18) {
+                int j1 = i + i1 % 4 * BUTTON_WIDTH;
+                int k1 = j + i1 / 4 * BUTTON_HEIGHT + 2;
+                if (pX >= j1 && pX < j1 + BUTTON_WIDTH && pY >= k1 && pY < k1 + BUTTON_HEIGHT) {
                     ItemStack stack = list.get(l);
                     List<Component> tooltipLines = new ArrayList<>(stack.getTooltipLines(
                             Item.TooltipContext.of(this.minecraft.level),
@@ -144,43 +155,78 @@ public class ModularAssemblerScreen extends AbstractContainerScreen<ModularAssem
     }
 
     private void renderButtons(GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, int pX, int pY, int pLastIndex) {
+        // Reset
+        craftableItems.clear();
+
         for (int i = this.startIndex; i < pLastIndex && i < this.menu.getNumRecipes(); ++i) {
             int j = i - this.startIndex;
-            int btnX = pX + j % 4 * 16;
+            int btnX = pX + j % 4 * BUTTON_WIDTH;
             int row = j / 4;
-            int btnY = pY + row * 18 + 2;
+            int btnY = pY + row * BUTTON_HEIGHT + 2;
 
+            // Check if item can be crafted
+            List<ItemStack> ingredientList = this.menu.getItemIngredientListAtIndex(i);
             ResourceLocation resourcelocation;
-            if (i == this.menu.getSelectedRecipeIndex()) {
-                resourcelocation = RECIPE_SELECTED_SPRITE;
-            } else if (pMouseX >= btnX && pMouseY >= btnY && pMouseX < btnX + 16 && pMouseY < btnY + 18) {
-                resourcelocation = RECIPE_HIGHLIGHTED_SPRITE;
-            } else {
-                resourcelocation = RECIPE_SPRITE;
+            boolean canCraft = true;
+            if (!ingredientList.isEmpty()) {
+
+                // Check ingredients for button state
+                for (int id = 0; id < ingredientList.size(); id++) {
+                    ItemStack required = ingredientList.get(id);
+                    int available = (id == 0) ? getAvailablePlateCount(required) : getAvailableBonusCount(required);
+
+                    // If any ingredient isn't met -> can't craft
+                    if (available < required.getCount()) {
+                        canCraft = false;
+                        break;
+                    }
+                }
+
+                // Button sprite logic
+                if (!canCraft) {
+                    resourcelocation = RECIPE_INACTIVE_SPRITE;
+                } else if (i == this.menu.getSelectedRecipeIndex()) {
+                    resourcelocation = RECIPE_SELECTED_SPRITE;
+                } else if (pMouseX >= btnX && pMouseY >= btnY && pMouseX < btnX + BUTTON_WIDTH && pMouseY < btnY + BUTTON_HEIGHT) {
+                    resourcelocation = RECIPE_HIGHLIGHTED_SPRITE;
+                } else {
+                    resourcelocation = RECIPE_SPRITE;
+                }
+            }
+            // Fallback to inactive button if ingredient list is empty
+            else {
+                resourcelocation = RECIPE_INACTIVE_SPRITE;
             }
 
-            pGuiGraphics.blitSprite(resourcelocation, btnX, btnY - 1, 16, 18);
+            // Add for item rendering
+            craftableItems.add(canCraft);
+
+            pGuiGraphics.blitSprite(resourcelocation, btnX, btnY - 1, BUTTON_WIDTH, BUTTON_HEIGHT);
         }
     }
 
     private void renderRecipes(GuiGraphics pGuiGraphics, int pX, int pY, int pLastIndex) {
         List<ItemStack> list = this.menu.getAvailableItems();
-        float scale = 0.9F;
+        float scale = 1.0F;
         for (int i = this.startIndex; i < pLastIndex && i < list.size(); ++i) {
             int j = i - this.startIndex;
-            int iconX = pX + j % 4 * 16;
+            int iconX = pX + j % 4 * BUTTON_WIDTH;
             int row = j / 4;
-            int iconY = pY + row * 18 + 1;
+            int iconY = pY + row * BUTTON_HEIGHT + 1;
 
             pGuiGraphics.pose().pushPose();
 
-            pGuiGraphics.pose().translate(iconX, iconY, 0);
+            pGuiGraphics.pose().translate(iconX + BUTTON_WIDTH / 2.0F, iconY + BUTTON_HEIGHT / 2.0F, 0);
+            pGuiGraphics.pose().scale(scale, scale, 1.0F);
+            pGuiGraphics.pose().translate(-8.0F, -8.0F, 0);
 
-            pGuiGraphics.pose().translate(8.0f, 8.0f, 0);
-            pGuiGraphics.pose().scale(scale, scale, 1.0f);
-            pGuiGraphics.pose().translate(-8.0f, -8.0f, 0);
 
             pGuiGraphics.renderItem(list.get(i), 0, 0);
+
+            if (!craftableItems.get(j)) {
+                // 73 = 45% opacity
+                pGuiGraphics.fill(0, 0, 16, 16, 200, 0x737D7B77);
+            }
 
             pGuiGraphics.pose().popPose();
         }
@@ -190,15 +236,15 @@ public class ModularAssemblerScreen extends AbstractContainerScreen<ModularAssem
     public boolean mouseClicked(double pMouseX, double pMouseY, int pButton) {
         this.scrolling = false;
         if (this.displayRecipes) {
-            int i = this.leftPos + 52;
-            int j = this.topPos + 14;
+            int i = this.leftPos + LEFT_TEXTURE_OFFSET;
+            int j = this.topPos + TOP_TEXTURE_OFFSET;
             int k = this.startIndex + 12;
 
             for(int l = this.startIndex; l < k; ++l) {
                 int m = l - this.startIndex;
-                double d0 = pMouseX - (double)(i + m % 4 * 16);
-                double d1 = pMouseY - (double)(j + m / 4 * 18);
-                if (d0 >= 0.0D && d1 >= 0.0D && d0 < 16.0D && d1 < 18.0D && this.menu.clickMenuButton(this.minecraft.player, l)) {
+                double d0 = pMouseX - (double)(i + m % 4 * BUTTON_WIDTH);
+                double d1 = pMouseY - (double)(j + m / 4 * BUTTON_HEIGHT);
+                if (d0 >= 0.0D && d1 >= 0.0D && d0 < 18.0D && d1 < 18.0D && this.menu.clickMenuButton(this.minecraft.player, l)) {
                     Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1.0F));
                     this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, l);
                     return true;
@@ -219,7 +265,7 @@ public class ModularAssemblerScreen extends AbstractContainerScreen<ModularAssem
     public boolean mouseDragged(double pMouseX, double pMouseY, int pButton, double pDragX, double pDragY) {
         if (this.scrolling && this.isScrollBarActive()) {
             int i = this.topPos + 14;
-            int j = i + 54;
+            int j = i + LEFT_TEXTURE_OFFSET;
             this.scrollOffs = ((float)pMouseY - (float)i - 7.5F) / ((float)(j - i) - 15.0F);
             this.scrollOffs = Mth.clamp(this.scrollOffs, 0.0F, 1.0F);
             this.startIndex = (int)((double)(this.scrollOffs * (float)this.getOffscreenRows()) + 0.5D) * 4;

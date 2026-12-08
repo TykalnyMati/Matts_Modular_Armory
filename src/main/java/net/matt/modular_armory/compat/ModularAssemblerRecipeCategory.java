@@ -22,7 +22,7 @@ import java.util.List;
 
 public class ModularAssemblerRecipeCategory implements IRecipeCategory<ModularAssemblerRecipe> {
     public static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(MattsModularArmory.MOD_ID, "modular_assembler");
-    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(MattsModularArmory.MOD_ID, "textures/gui/modular_assembler/modular_assembler_jei_gui.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(MattsModularArmory.MOD_ID, "textures/gui/container/modular_assembler/modular_assembler_jei_gui.png");
 
     public static final RecipeType<ModularAssemblerRecipe> MODULAR_ASSEMBLER_RECIPE_RECIPE_TYPE = new RecipeType<>(UID, ModularAssemblerRecipe.class);
 
