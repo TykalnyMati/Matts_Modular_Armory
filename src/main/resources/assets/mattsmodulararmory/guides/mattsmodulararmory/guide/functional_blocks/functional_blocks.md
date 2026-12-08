@@ -23,7 +23,7 @@ This block allow for the creation of modular items
 
 You insert a plate of desired quality and a list of items possible to craft appears
 
-All items have a specific amount of plates that they require for crafting, that number can be viewed when hovering over an item
+All items have a specific amount of plates that they require for crafting (some also require bonus items), number of items required can be viewed when hovering over a recipe
 
 # Augment Table
 

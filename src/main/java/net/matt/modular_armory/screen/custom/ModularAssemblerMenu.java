@@ -194,39 +194,30 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
         ItemStack bonus1 = this.bonusInputSlot1.getItem();
         ItemStack bonus2 = this.bonusInputSlot2.getItem();
 
-        if (requiredBonuses.isEmpty()) {
-            return bonus1.isEmpty() && bonus2.isEmpty();
+        int remaining1 = bonus1.getCount();
+        int remaining2 = bonus2.getCount();
+
+        for (ItemStack required : requiredBonuses) {
+            int needed = required.getCount();
+
+            if (remaining1 > 0 && ItemStack.isSameItem(bonus1, required)) {
+                int used = Math.min(needed, remaining1);
+                remaining1 -= used;
+                needed -= used;
+            }
+
+            if (needed > 0 && remaining2 > 0 && ItemStack.isSameItem(bonus2, required)) {
+                int used = Math.min(needed, remaining2);
+                remaining2 -= used;
+                needed -= used;
+            }
+
+            if (needed > 0) {
+                return false;
+            }
         }
 
-        if (requiredBonuses.size() == 1) {
-            ItemStack required = requiredBonuses.getFirst();
-            boolean matchesSlot1 = bonus2.isEmpty()
-                    && ItemStack.isSameItem(bonus1, required)
-                    && bonus1.getCount() >= required.getCount();
-            boolean matchesSlot2 = bonus1.isEmpty()
-                    && ItemStack.isSameItem(bonus2, required)
-                    && bonus2.getCount() >= required.getCount();
-            return matchesSlot1 || matchesSlot2;
-        }
-
-        if (requiredBonuses.size() == 2) {
-            ItemStack required0 = requiredBonuses.get(0);
-            ItemStack required1 = requiredBonuses.get(1);
-
-            boolean directOrder = ItemStack.isSameItem(bonus1, required0)
-                    && bonus1.getCount() >= required0.getCount()
-                    && ItemStack.isSameItem(bonus2, required1)
-                    && bonus2.getCount() >= required1.getCount();
-
-            boolean swappedOrder = ItemStack.isSameItem(bonus1, required1)
-                    && bonus1.getCount() >= required1.getCount()
-                    && ItemStack.isSameItem(bonus2, required0)
-                    && bonus2.getCount() >= required0.getCount();
-
-            return directOrder || swappedOrder;
-        }
-
-        return false;
+        return true;
     }
 
     private void consumeBonusInput(ItemStack required) {
