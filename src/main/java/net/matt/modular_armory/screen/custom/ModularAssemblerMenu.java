@@ -4,8 +4,8 @@ import net.matt.modular_armory.block.ModBlocks;
 import net.matt.modular_armory.items.ModItems;
 import net.matt.modular_armory.recipe.ModRecipes;
 import net.matt.modular_armory.recipe.ModularAssemblerRecipe;
-import net.matt.modular_armory.recipe.ModularAssemblerRecipeInput;
 import net.matt.modular_armory.screen.ModMenuTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -16,7 +16,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 
@@ -151,26 +150,15 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
                     .stream()
                     .filter(recipe -> ItemStack.isSameItem(recipe.value().inputPlate(), pStack))
                     .sorted((a, b) -> Integer.compare(
-                            getToolPriority(a.value().output().getItem()),
-                            getToolPriority(b.value().output().getItem())
+                            getItemPriority(a.value().output().getItem()),
+                            getItemPriority(b.value().output().getItem())
                     ))
                     .collect(Collectors.toList());
         }
     }
 
-    // TODO change ordering to be in line with creative mode display
-    private int getToolPriority(Item item) {
-        String name = item.toString();
-        if (name.contains("sword")) return 0;
-        if (name.contains("pickaxe")) return 1;
-        if (name.contains("axe") && !name.contains("pickaxe")) return 2; // Avoid "pickaxe" matching "axe"
-        if (name.contains("shovel")) return 3;
-        if (name.contains("hoe")) return 4;
-        if (name.contains("helmet")) return 5;
-        if (name.contains("chestplate")) return 6;
-        if (name.contains("leggings")) return 7;
-        if (name.contains("boots")) return 8;
-        return 9; // Everything else
+    private int getItemPriority(Item item) {
+        return BuiltInRegistries.ITEM.getId(item);
     }
 
     void setupResultSlot() {
@@ -308,19 +296,15 @@ public class ModularAssemblerMenu extends AbstractContainerMenu {
                     if (!this.moveItemStackTo(itemstack1, 0, 1, false)) {
                         return ItemStack.EMPTY;
                     }
-                }
-                if (!this.isValidPlate(itemstack1)) {
-                    if (!this.moveItemStackTo(itemstack1, 1, 3, false)) {
+                } else if (!this.moveItemStackTo(itemstack1, 1, 3, false)) {
+                    // Swap between Inventory and Hotbar
+                    if (pIndex >= 4 && pIndex < 31) {
+                        if (!this.moveItemStackTo(itemstack1, 31, 40, false)) {
+                            return ItemStack.EMPTY;
+                        }
+                    } else if (pIndex >= 31 && pIndex < 40 && !this.moveItemStackTo(itemstack1, 4, 31, false)) {
                         return ItemStack.EMPTY;
                     }
-                }
-                // Swap between Inventory and Hotbar
-                else if (pIndex >= 4 && pIndex < 31) {
-                    if (!this.moveItemStackTo(itemstack1, 31, 40, false)) {
-                        return ItemStack.EMPTY;
-                    }
-                } else if (pIndex >= 31 && pIndex < 40 && !this.moveItemStackTo(itemstack1, 4, 31, false)) {
-                    return ItemStack.EMPTY;
                 }
             }
 

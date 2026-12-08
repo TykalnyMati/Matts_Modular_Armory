@@ -79,9 +79,9 @@ public class ModCreativeModeTabs {
 
                         // Tier 0 modular items
                         output.accept(ModItems.MODULAR_CLAY_SWORD.get());
-                        output.accept(ModItems.MODULAR_CLAY_SHOVEL.get());
                         output.accept(ModItems.MODULAR_CLAY_PICKAXE.get());
                         output.accept(ModItems.MODULAR_CLAY_AXE.get());
+                        output.accept(ModItems.MODULAR_CLAY_SHOVEL.get());
                         output.accept(ModItems.MODULAR_CLAY_HOE.get());
                         output.accept(ModItems.MODULAR_CLAY_HELMET.get());
                         output.accept(ModItems.MODULAR_CLAY_CHESTPLATE.get());
@@ -92,9 +92,9 @@ public class ModCreativeModeTabs {
 
                         // Tier 1 modular items
                         output.accept(ModItems.ADVANCED_MODULAR_CLAY_SWORD.get());
-                        output.accept(ModItems.ADVANCED_MODULAR_CLAY_SHOVEL.get());
                         output.accept(ModItems.ADVANCED_MODULAR_CLAY_PICKAXE.get());
                         output.accept(ModItems.ADVANCED_MODULAR_CLAY_AXE.get());
+                        output.accept(ModItems.ADVANCED_MODULAR_CLAY_SHOVEL.get());
                         output.accept(ModItems.ADVANCED_MODULAR_CLAY_HOE.get());
                         output.accept(ModItems.ADVANCED_MODULAR_CLAY_HELMET.get());
                         output.accept(ModItems.ADVANCED_MODULAR_CLAY_CHESTPLATE.get());
@@ -105,9 +105,9 @@ public class ModCreativeModeTabs {
 
                         // Tier 2 modular items
                         output.accept(ModItems.ADAPTIVE_FLESH_SWORD.get());
-                        output.accept(ModItems.ADAPTIVE_FLESH_SHOVEL.get());
                         output.accept(ModItems.ADAPTIVE_FLESH_PICKAXE.get());
                         output.accept(ModItems.ADAPTIVE_FLESH_AXE.get());
+                        output.accept(ModItems.ADAPTIVE_FLESH_SHOVEL.get());
                         output.accept(ModItems.ADAPTIVE_FLESH_HOE.get());
                         output.accept(ModItems.ADAPTIVE_FLESH_HELMET.get());
                         output.accept(ModItems.ADAPTIVE_FLESH_CHESTPLATE.get());
@@ -118,9 +118,9 @@ public class ModCreativeModeTabs {
 
                         // Tier 3 modular items
                         output.accept(ModItems.BIORITE_SWORD.get());
-                        output.accept(ModItems.BIORITE_SHOVEL.get());
                         output.accept(ModItems.BIORITE_PICKAXE.get());
                         output.accept(ModItems.BIORITE_AXE.get());
+                        output.accept(ModItems.BIORITE_SHOVEL.get());
                         output.accept(ModItems.BIORITE_HOE.get());
                         output.accept(ModItems.BIORITE_HELMET.get());
                         output.accept(ModItems.BIORITE_CHESTPLATE.get());
